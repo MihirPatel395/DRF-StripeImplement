@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+</head>
+<body>
+    <div class="max-w-4xl mx-auto px-8 py-24">
+        <div class="grid grid-cols-3 gap-6">
+            {% if products %}
+                {% for product in products %}
+                
+                <div class="pt-32 ">
+                <h2>{{product.name}}</h2>
+                <h3>{{product.id}}</h3>
+                <p class="text-lg">${{product.price}}</p>
+        
+                <form  enctype="multipart/form-data" method="post" role="product_page" action="{% url 'purchase' %}">
+                    {% csrf_token %}
+                    <!-- <input type="hidden" name="price_id" value={{product.default_price}}>  -->
+                    <input type="hidden" name="price_id" value={{product.price_id}}> 
+                    <p class="pt-8 text-sm">{{product.description}}.</p>
+                    <button type="submit" class="!block !rounded-full !bg-black hover:!bg-neutral-500 active:scale-95 transition text-center !px-24" data-bind-href="pricing">Buy</button>
+                </form>
+                
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="pt-32 ">
+                <h2>{{product.name}}</h2>
+                <h3>{{product.id}}</h3>
+                <p class="text-lg">${{product.price}}</p>
+        
+                <form  enctype="multipart/form-data" method="post" role="product_page" action="{% url 'purchase' %}">
+                    {% csrf_token %}
+                    <!-- <input type="hidden" name="price_id" value={{product.default_price}}>  -->
+                    <input type="hidden" name="price_id" value={{product.price_id}}> 
+                    <p class="pt-8 text-sm">{{product.description}}.</p>
+                    <button type="submit" class="!block !rounded-full !bg-black hover:!bg-neutral-500 active:scale-95 transition text-center !px-24" data-bind-href="pricing">Buy</button>
+                </form>
+                
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</body>
+</html>
